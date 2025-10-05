@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabel Nilai Siswa</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+        h2 {
+            text-align: center;
+            color: #222;
+        }
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>TABEL NILAI SISWA</h2>
+
+    <table id="tabelNilai">
+        <thead>
+            <tr>
+                <th>NO</th>
+                <th>NAMA SISWA</th>
+                <th>TUGAS</th>
+                <th>UTS</th>
+                <th>UAS</th>
+                <th>NILAI AKHIR (NA)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data otomatis dari JavaScript -->
+        </tbody>
+    </table>
+
+    <script>
+        // Data siswa yang benar
+        let siswa = [
+            {nama: "Asep", tugas: 80, uts: 95, uas: 85},
+            {nama: "Iwan", tugas: 75, uts: 75, uas: 90},
+            {nama: "Cepi", tugas: 70, uts: 80, uas: 90},
+            {nama: "Agus", tugas: 65, uts: 40, uas: 55},
+            {nama: "Dadang", tugas: 60, uts: 70, uas: 60}
+        ];
+
+        // Ambil tbody tabel
+        let tbody = document.querySelector("#tabelNilai tbody");
+
+        // Loop data
+        for (let i = 0; i < siswa.length; i++) {
+            // Hitung nilai akhir
+            let na = (0.4 * siswa[i].tugas) + (0.3 * siswa[i].uts) + (0.3 * siswa[i].uas);
+
+            // Hilangkan nol di belakang koma (contoh: 79.500 → 79.5)
+            let nilaiAkhir = parseFloat(na.toFixed(3)).toString();
+
+            // Tambahkan ke tabel
+            let baris = `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${siswa[i].nama}</td>
+                    <td>${siswa[i].tugas}</td>
+                    <td>${siswa[i].uts}</td>
+                    <td>${siswa[i].uas}</td>
+                    <td>${nilaiAkhir}</td>
+                </tr>
+            `;
+            tbody.innerHTML += baris;
+        }
+    </script>
+
+</body>
+</html>
